@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue | AccessMap</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="/" class="logo">Access<span>Map.</span></a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore">Explore Places</a>
+        </div>
+
+        <a href="{{ url_for('place_details', place_id=place.id) }}"
+           class="nav-button">
+            Back to Place
+        </a>
+    </nav>
+</header>
+
+<main class="report-page">
+    <section class="report-container">
+
+        <p class="report-eyebrow">COMMUNITY CONTRIBUTION</p>
+
+        <h1>Report an <span>Accessibility Update</span></h1>
+
+        <p class="report-intro">
+            Help others plan their visits by sharing updated accessibility
+            information about this place.
+        </p>
+
+        <div class="report-place">
+            <strong>Place:</strong> {{ place.name }}
+            <span>{{ place.area }}</span>
+        </div>
+
+        {% if error %}
+            <p class="report-error">{{ error }}</p>
+        {% endif %}
+
+
+        <!-- AI REPORT ASSISTANT -->
+
+        <div class="ai-assistant">
+
+            <div class="ai-heading">
+                <span>✦</span>
+
+                <div>
+                    <h2>AI Report Assistant</h2>
+                    <p>
+                        Describe what you observed. AI will suggest
+                        the relevant facility and its status.
+                    </p>
+                </div>
+            </div>
+
+            <textarea
+                id="aiObservation"
+                rows="4"
+                placeholder="Example: The main entrance has three steps and no ramp for wheelchair users."
+            ></textarea>
+
+            <button
+                type="button"
+                id="analyzeButton"
+                class="ai-button"
+                onclick="analyseObservation()">
+
+                ✦ Analyse with AI
+
+            </button>
+
+            <p id="aiMessage" class="ai-message" role="status"></p>
+
+            <p id="aiReason" class="ai-reason"></p>
+
+            <p class="ai-disclaimer">
+                AI suggestions are not verified facts. Please review
+                the suggested information before submitting.
+            </p>
+
+        </div>
+
+
+        <!-- REPORT FORM -->
+
+        <form method="POST" class="report-form">
+
+            <label for="facility">
+                Which facility are you reporting?
+            </label>
+
+            <select id="facility" name="facility" required>
+                <option value="">Select a facility</option>
+
+                {% for facility in place.facilities %}
+                    <option value="{{ facility.name }}">
+                        {{ facility.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+
+            <label for="status">
+                What is its current status?
+            </label>
+
+            <select id="status" name="status" required>
+                <option value="">Select status</option>
+                <option value="Available">Available</option>
+                <option value="Not available">Not available</option>
+                <option value="Unknown">Unknown / Not sure</option>
+                <option value="Not applicable">Not applicable</option>
+            </select>
+
+
+            <label for="description">
+                Describe what you observed
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Share details that may help visitors understand the accessibility conditions..."
+                required
+            ></textarea>
+
+            <p class="report-guidance">
+                Please share only information you personally observed
+                or can reasonably describe. Do not include private information.
+            </p>
+
+            <button type="submit" class="report-submit">
+                Submit Report
+            </button>
+
+        </form>
+
+
+        <p class="report-disclaimer">
+            Reports are community contributions. They are not automatically
+            verified and may require human review before being marked verified.
+        </p>
+
+    </section>
+</main>
+
+
+<!-- AI ASSISTANT JAVASCRIPT -->
+
+<script>
+
+async function analyseObservation() {
+
+    const observation =
+        document.getElementById("aiObservation").value.trim();
+
+    const message =
+        document.getElementById("aiMessage");
+
+    const reason =
+        document.getElementById("aiReason");
+
+    const button =
+        document.getElementById("analyzeButton");
+
+    const facilitySelect =
+        document.getElementById("facility");
+
+    const statusSelect =
+        document.getElementById("status");
+
+    const description =
+        document.getElementById("description");
+
+
+    // Check empty observation
+
+    if (!observation) {
+        message.textContent =
+            "Please describe what you observed first.";
+
+        reason.textContent = "";
+        return;
+    }
+
+
+    // Start analysis
+
+    button.disabled = true;
+    button.textContent = "Analysing...";
+
+    message.textContent =
+        "AI is analysing your observation. Please wait...";
+
+    reason.textContent = "";
+
+
+    try {
+
+        const response = await fetch("/ai-assist", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                observation: observation,
+
+                place_id: "{{ place.id }}"
+
+            })
+
+        });
+
+
+        // Read server response
+
+        const result = await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.error || "AI analysis failed."
+            );
+
+        }
+
+
+        // Validate returned facility
+
+        const facilityExists =
+            Array.from(facilitySelect.options).some(
+                option => option.value === result.facility
+            );
+
+        if (!facilityExists) {
+            throw new Error(
+                "AI suggested an unavailable facility. Please select manually."
+            );
+        }
+
+
+        // Fill the report form
+
+        facilitySelect.value = result.facility;
+
+        statusSelect.value = result.status;
+
+        description.value = observation;
+
+
+        // Display AI result
+
+        message.textContent =
+            "✓ AI suggestions added successfully!";
+
+        reason.textContent =
+            "Suggested facility: " + result.facility +
+            " | Suggested status: " + result.status +
+            " | Reason: " + result.reason;
+
+
+    } catch (error) {
+
+        message.textContent =
+            "⚠ " + error.message;
+
+        reason.textContent =
+            "You can still complete the report manually.";
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "✦ Analyse with AI";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

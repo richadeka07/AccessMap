@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ place.name }} | AccessMap</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <a href="/" class="logo">Access<span>Map.</span></a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore" class="active">Explore Places</a>
+            <a href="/#about">About</a>
+        </div>
+
+        <a href="/explore" class="nav-button">Explore</a>
+
+    </nav>
+</header>
+
+
+<main>
+
+    <section class="details-hero">
+
+        <div class="details-hero-content">
+
+            <a href="/explore" class="back-link">
+                ← Back to Explore Places
+            </a>
+
+            <p class="eyebrow">{{ place.category }}</p>
+
+            <h1>{{ place.name }}</h1>
+
+            <p class="details-location">
+                ⌖ {{ place.area }}
+            </p>
+
+            <p class="details-description">
+                {{ place.description }}
+            </p>
+
+        </div>
+
+        <div class="details-photo">
+
+            {% if place.image %}
+
+                <img src="{{ url_for('static', filename=place.image) }}"
+                     alt="{{ place.name }}">
+
+            {% else %}
+
+                <div class="details-image-placeholder">
+                    <span>⌖</span>
+                    <p>Place photograph</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <section class="details-container">
+
+        <div class="information-banner">
+
+            <div>
+                <p class="info-label">INFORMATION STATUS</p>
+
+                <span class="info-status
+                    {{ place.information_status|lower|replace('-', '') }}">
+                    {{ place.information_status }}
+                </span>
+            </div>
+
+            <div class="updated-date">
+                <p class="info-label">LAST UPDATED</p>
+                <strong>{{ place.last_updated }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="accessibility-heading">
+
+            <div>
+                <p class="eyebrow">ACCESSIBILITY CHECKLIST</p>
+
+                <h2>Know what's available.</h2>
+
+                <p>
+                    Review individual facilities before planning your visit.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="status-guide">
+
+            <div>
+                <span class="status-dot available-dot"></span>
+                Available
+            </div>
+
+            <div>
+                <span class="status-dot unavailable-dot"></span>
+                Not available
+            </div>
+
+            <div>
+                <span class="status-dot unknown-dot"></span>
+                Unknown
+            </div>
+
+            <div>
+                <span class="status-dot na-dot"></span>
+                Not applicable
+            </div>
+
+        </div>
+
+
+        <div class="facility-list">
+
+            {% for facility in place.facilities %}
+
+            <div class="facility-row">
+
+                <div class="facility-name">
+                    <span class="facility-symbol">♿</span>
+
+                    <h3>{{ facility.name }}</h3>
+                </div>
+
+                <span class="facility-status
+                    {{ facility.status|lower|replace(' ', '-') }}">
+                    {{ facility.status }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="transparency-note">
+
+            <span>ⓘ</span>
+
+            <div>
+                <h3>About this information</h3>
+
+                <p>
+                    Facility availability and information verification are
+                    separate. Community-reported information has not
+                    necessarily been independently confirmed.
+                    This demonstration listing does not represent a
+                    real-world accessibility assessment.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="contribute-section">
+
+            <div>
+                <p class="eyebrow">HELP IMPROVE ACCESSIBILITY INFORMATION</p>
+
+                <h2>Know something we don't?</h2>
+
+                <p>
+                    Community contributions can help keep place information
+                    useful and up to date.
+                </p>
+            </div>
+
+            <a href="{{ url_for('report_issue', place_id=place.id) }}"
+                class="report-update-button">
+                Report an Update
+            </a>
+
+            </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <a href="/" class="logo">Access<span>Map.</span></a>
+
+    <p>Know Before You Go.</p>
+
+    <p>© 2026 AccessMap</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Places | AccessMap</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="/" class="logo">Access<span>Map.</span></a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore">Explore Places</a>
+            <a href="/#about">About</a>
+        </div>
+
+        <a href="/" class="nav-button">Home</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="explore-hero">
+        <p class="eyebrow">DISCOVER ACCESSIBLE PLACES</p>
+        <h1>Explore <span>Places.</span></h1>
+        <p>Find accessibility information about public places in Guwahati.</p>
+    </section>
+
+    <section class="explore-container">
+
+        <form action="/explore" method="GET" class="main-search">
+            <input type="search" name="q"
+                   placeholder="Search by place name or location..."
+                   value="{{ search_query }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="category-heading">
+            <h2>Browse by Category</h2>
+        </div>
+
+        <div class="category-filter">
+            <a href="/explore" class="category-pill">All Places</a>
+
+            {% for category in categories %}
+            <a href="{{ url_for('explore', category=category) }}"
+               class="category-pill">
+                {{ category }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="filter-panel">
+            <form action="/explore" method="GET" class="filter-form">
+
+                <input type="hidden" name="q" value="{{ search_query }}">
+
+                <div class="filter-field">
+                    <label for="category">Place Category</label>
+                    <select name="category" id="category">
+                        <option value="">All Categories</option>
+
+                        {% for category in categories %}
+                        <option value="{{ category }}"
+                        {% if selected_category == category %}selected{% endif %}>
+                            {{ category }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="facility">Accessibility Facility</label>
+                    <select name="facility" id="facility">
+                        <option value="">Any Facility</option>
+
+                        {% for facility in facility_options %}
+                        <option value="{{ facility }}"
+                        {% if selected_facility == facility %}selected{% endif %}>
+                            {{ facility }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="filter-button">
+                    Apply Filters
+                </button>
+
+                <a href="/explore" class="clear-button">Clear</a>
+
+            </form>
+        </div>
+
+        <div class="results-heading">
+            <h2>Places to Explore</h2>
+            <p>{{ places|length }} place(s) found</p>
+        </div>
+
+        <div class="places-grid">
+
+            {% for place in places %}
+
+            <article class="place-card">
+
+                <div class="place-image">
+                    {% if place.image %}
+                    <img src="{{ url_for('static', filename=place.image) }}"
+                         alt="{{ place.name }}">
+                    {% else %}
+                    <div class="image-placeholder">
+                        <span>⌖</span>
+                        <p>Place photograph</p>
+                    </div>
+                    {% endif %}
+
+                    <span class="place-category">
+                        {{ place.category }}
+                    </span>
+                </div>
+
+                <div class="place-content">
+
+                    <h3>{{ place.name }}</h3>
+
+                    <p class="place-location">
+                        ⌖ {{ place.area }}
+                    </p>
+
+                    <p class="place-description">
+                        {{ place.description }}
+                    </p>
+
+                    <div class="facility-preview">
+                        <p>Listed facilities:</p>
+
+                        <div class="facility-tags">
+                            {% for facility in place.facilities %}
+                            <span>{{ facility }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('place_details', place_id=place.id) }}" class="details-button">
+                        View Details →
+                    </a>
+
+                    <p class="demo-note">
+                        Demonstration listing · Not verified
+                    </p>
+
+                </div>
+            </article>
+
+            {% else %}
+
+            <div class="no-results">
+                <span>⌕</span>
+                <h3>No places found</h3>
+                <p>Try another search or change your filters.</p>
+                <a href="/explore" class="details-button">
+                    View All Places
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <a href="/" class="logo">Access<span>Map.</span></a>
+    <p>Know Before You Go.</p>
+    <p>© 2026 AccessMap</p>
+</footer>
+
+</body>
+</html>

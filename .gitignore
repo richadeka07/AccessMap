@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.env
+accessmap.db
+instance/
+.vscode/

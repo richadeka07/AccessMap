@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessMap | Know Before You Go</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">Access<span>Map.</span></a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/explore">Explore Places</a>
+                <a href="#about">About</a>
+            </div>
+
+            <a href="/explore" class="nav-button">Explore Now</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">ACCESSIBILITY INFORMATION PLATFORM</p>
+
+                <h1>Know Before<br> You <span>Go.</span></h1>
+
+                <p class="hero-description">
+                    Discover accessibility information about public places
+                    and plan your visits with greater confidence.
+                </p>
+
+                <form class="search-box" action="/explore" method="GET">
+                    <span>⌕</span>
+                    <input type="search"
+                           name="q"
+                           placeholder="Search hospitals, colleges, places...">
+                    <button type="submit">Search</button>
+                </form>
+
+                <p class="location-note">Starting with Guwahati, Assam</p>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <span class="visual-icon">♿</span>
+                    <h3>Accessibility matters.</h3>
+                    <p>Find information before you visit.</p>
+                    <div class="visual-line"></div>
+                    <div class="visual-line short"></div>
+                </div>
+                <div class="floating-tag">Inclusive spaces for everyone</div>
+            </div>
+        </section>
+
+        <section class="explore-section" id="explore">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER</p>
+                    <h2>Explore Places</h2>
+                    <p>Find accessibility information by place category.</p>
+                </div>
+            </div>
+
+            <div class="category-grid">
+                <article class="category-card">
+                    <span>✚</span>
+                    <h3>Hospitals</h3>
+                    <p>Healthcare centres and hospitals</p>
+                </article>
+
+                <article class="category-card">
+                    <span>⌂</span>
+                    <h3>Educational Institutions</h3>
+                    <p>Colleges and educational facilities</p>
+                </article>
+
+                <article class="category-card">
+                    <span>▤</span>
+                    <h3>Government Buildings</h3>
+                    <p>Offices and public buildings</p>
+                </article>
+
+                <article class="category-card">
+                    <span>↗</span>
+                    <h3>Transport Facilities</h3>
+                    <p>Stations and transport centres</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <p class="eyebrow">ABOUT ACCESSMAP</p>
+            <h2>Making accessibility information easier to find.</h2>
+            <p>
+                AccessMap is a community-driven and AI-enabled platform
+                that helps people discover accessibility conditions
+                of public places before visiting.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <a href="/" class="logo">Access<span>Map.</span></a>
+        <p>Know Before You Go.</p>
+        <p>© 2026 AccessMap</p>
+    </footer>
+
+</body>
+</html>

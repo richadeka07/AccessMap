@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Submitted | AccessMap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="/" class="logo">Access<span>Map.</span></a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore">Explore Places</a>
+        </div>
+    </nav>
+</header>
+
+<main class="report-page">
+    <section class="report-container success-container">
+
+        <div class="success-icon">✓</div>
+
+        <p class="report-eyebrow">THANK YOU FOR CONTRIBUTING</p>
+
+        <h1>Report <span>Submitted!</span></h1>
+
+        <p class="report-intro">
+            Your accessibility report for <strong>{{ place.name }}</strong>
+            has been received.
+        </p>
+
+        <div class="pending-status">
+            Community-reported · Pending review
+        </div>
+
+        <p class="report-disclaimer">
+            Your contribution is not yet verified. It will need review
+            before it can be considered verified information.
+        </p>
+
+        <a href="{{ url_for('place_details', place_id=place.id) }}"
+           class="report-submit success-link">
+            Back to Place Details
+        </a>
+
+    </section>
+</main>
+
+</body>
+</html>
